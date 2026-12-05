@@ -1,0 +1,23 @@
+# With bundled data, use the released records from each original experiment cohort.
+# With custom data, shuffle its IDs with the seed and apply the requested sizes.
+
+[knowevo_checkpoint_evaluation]
+bundled_split = "knowevo_checkpoint_evaluation"
+seed = 42
+n_train = 10000
+n_val = 200
+evaluation_split = "validation"
+
+[paper]
+bundled_split = "paper"
+seed = 42
+n_train = 5000
+n_test = 200
+evaluation_split = "test"
+
+[adaevolve_comparison]
+bundled_split = "adaevolve_comparison"
+seed = 42
+n_train = 5000
+n_val = 200
+evaluation_split = "validation"

@@ -1,0 +1,121 @@
+version = 1
+
+[formatters.standard]
+format = "%(asctime)s | %(name)s:%(lineno)d:%(funcName)s [%(levelname)s] %(message)s"
+datefmt = "%Y-%m-%d %H:%M:%S"
+
+[formatters.simple]
+format = "%(name)s:%(lineno)d [%(levelname)s] %(message)s"
+datefmt = "%H:%M:%S"
+
+[handlers.console]
+class = "logging.StreamHandler"
+level = "INFO"
+formatter = "simple"
+stream = "ext://sys.stdout"
+
+[handlers.file]
+class = "logging.FileHandler"
+level = "DEBUG"
+formatter = "standard"
+filename = "runs/train.log"
+encoding = "utf-8"
+
+[root]
+level = "DEBUG"
+handlers = ["console", "file"]
+
+[[loggers]]
+qualname = "__main__"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "KnowEvo.pl.nodes"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "KnowEvo.pl.code_block_trainer"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "KnowEvo.agent.code_agent_revision"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "KnowEvo.backends.rosetta.client"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "KnowEvo.backends.saprot"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "KnowEvo.pl.reward"
+level = "DEBUG"
+propagate = true
+
+[[loggers]]
+qualname = "httpx"
+level = "ERROR"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "httpcore"
+level = "ERROR"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "asyncio"
+level = "CRITICAL"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "urllib3"
+level = "WARNING"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "requests"
+level = "WARNING"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "transformers"
+level = "WARNING"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "peft"
+level = "WARNING"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "accelerate"
+level = "WARNING"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "torch"
+level = "WARNING"
+handlers = ["file"]
+propagate = false
+
+[[loggers]]
+qualname = "pyrosetta.rosetta"
+level = "ERROR"
+handlers = ["file"]
+propagate = false

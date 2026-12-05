@@ -1,0 +1,27 @@
+[code_agent]
+provider = "minimax"
+model = "MiniMax-M2.7"
+# For an OpenAI-compatible service, set provider = "openai" and its model ID.
+# base_url = "https://your-provider.example/v1"
+# api_key_env = "MY_PROVIDER_KEY"
+work_passes = 1
+timeout_seconds = 900
+
+[esmfold]
+devices = ["cpu"]
+
+[rosetta_calc]
+cache_dir = "/tmp/KnowEvo-cache"
+remove_cache = true
+model_local_path = "/tmp/KnowEvo-model"
+
+[reward]
+task_type = "stability"
+# dataset_path = "/path/to/your/proteins.json"
+
+[saprot]
+server_url = "http://localhost:8011"
+timeout = 120
+
+[selection]
+method = "posterior_lcb"
